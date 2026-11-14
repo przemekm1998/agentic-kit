@@ -8,6 +8,17 @@ npx github:przemekm1998/agentic-kit init -m lint-format,jscpd
 
 Requires Node 22.18 or newer. No npm registry: every version is a git tag.
 
+### Install globally from a local clone
+
+Simplest for personal use:
+
+```sh
+git clone git@github.com:przemekm1998/agentic-kit.git ~/agentic-kit
+cd ~/agentic-kit && pnpm install && pnpm link --global
+```
+
+After that, `agentic-kit init` works in any repo. The `pnpm install` step also builds `dist/` through `prepare`. To update, run `git pull && pnpm build`.
+
 ## Commands
 
 | Command | What it does |

@@ -1,0 +1,22 @@
+{
+  "name": "cadence-course-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "dup": "jscpd",
+    "sonar": "sonar-scanner-npm"
+  },
+  "devDependencies": {
+    "@sonar/scan": "^5.1.0",
+    "jscpd": "^5.4.3",
+    "oxlint": "^1.93.0",
+    "oxfmt": "^0.78.0",
+    "vitest": "^3.2.3"
+  }
+}

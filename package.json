@@ -1,0 +1,39 @@
+{
+  "name": "agentic-kit",
+  "version": "0.1.0",
+  "description": "Install, configure and upgrade an agentic coding setup (Claude Code skills, agents, OpenSpec, tooling) in any repository.",
+  "type": "module",
+  "bin": {
+    "agentic-kit": "bin/agentic-kit.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "src",
+    "templates",
+    "licenses",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "repository": "github:przemekm1998/agentic-kit",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "diff": "^8.0.2",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "packageManager": "pnpm@11.21.0"
+}

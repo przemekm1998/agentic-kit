@@ -1,0 +1,22 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "useTabs": false,
+    "tabWidth": 4,
+    "printWidth": 120,
+    "singleQuote": false,
+    "trailingComma": "es5",
+    "semi": true,
+    "arrowParens": "always",
+    "sortPackageJson": false,
+    "ignorePatterns": [
+        "build",
+        ".react-router",
+        "drizzle",
+        ".claude",
+        ".agents",
+        ".sandcastle",
+        "openspec",
+        "pnpm-lock.yaml",
+        "*.md"
+    ]
+}

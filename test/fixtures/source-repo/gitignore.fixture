@@ -1,0 +1,28 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# SQLite
+*.db
+*.db-journal
+*.db-wal
+.pnpm-store
+*.db-shm
+.claude/settings.local.json
+
+# SonarQube scanner output
+.scannerwork/
+
+# JetBrains
+/.idea/
+
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+/test-results/
+/playwright-report/
+/blob-report/
+/report/

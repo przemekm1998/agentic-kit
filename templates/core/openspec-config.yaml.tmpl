@@ -1,0 +1,20 @@
+schema: spec-driven
+
+rules:
+  proposal:
+    - "Show the change before describing it. Pair each key point with the smallest fitting view, placed next to its prose, in the show-me formats, rendered inside the markdown file: a Mermaid diagram for flows, a shallow file tree for layout, a diff-shaped sketch for what changes. Skip a view when prose alone is clearer."
+  design:
+    - "Carry each design decision with a visual. Use pseudocode for logic, a call tree for runtime flow, a component tree for UI structure, a file tree for module boundaries, Mermaid for data flow and component interaction, and a diff when an existing shape changes. Show only the calls, files, props, and states that bear on the decision. Write plain markdown fences, no HTML."
+    - "Use only terms defined in {{values.glossaryPath}}. Surface a missing term to the user instead of coining one."
+    - "Record a decision as an ADR through the domain-modeling skill only when it is hard to reverse, surprising without context, and a real trade-off."
+  specs:
+    - "Use only terms defined in {{values.glossaryPath}}. Surface a missing term to the user instead of coining one."
+  tasks:
+    - "Write tasks as tracer-bullet tickets. Each ticket is a vertical slice through every layer and is demoable on its own. Give each ticket a heading, \"What to build\", \"Blocked by\", and checkbox tasks."
+    - "Split a feature that spans frontend and backend into two tickets. Ticket one ships the backend endpoint returning mock data in its final response shape, plus the frontend consuming it. Ticket two replaces the mock with the real logic behind the same shape and leaves the frontend untouched."
+    - "End every ticket with a Playwright check of the behavior that ticket ships, using the playwright-cli skill. Put unit and route tests in the task that adds the code. No ticket or final group exists only for e2e or integration checks."
+
+operations:
+  apply:
+    guidance:
+      - "Implement one ticket per branch in the gh stack, named <feature>/NN-slug, with <feature>/00-specs holding the OpenSpec artifacts. Stop after each ticket so it can be reviewed as its own PR."

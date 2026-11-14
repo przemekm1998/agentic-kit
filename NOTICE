@@ -1,0 +1,26 @@
+agentic-kit
+
+This package redistributes the following third-party content.
+
+show-me
+  Files:    templates/core/files/.claude/skills/show-me/SKILL.md
+  Source:   https://github.com/humanlayer/skills (plugins/show-me/skills/show-me/SKILL.md)
+  License:  MIT, Copyright (c) 2026 HumanLayer. Full text in licenses/humanlayer-skills-MIT.txt
+  Changes:  Appended a line that points to local.md. Dropped agents/openai.yaml.
+
+playwright-cli
+  Files:    templates/core/files/.claude/skills/playwright-cli/
+  Source:   https://github.com/microsoft/playwright-cli (skills/playwright-cli)
+  License:  Apache License 2.0, Copyright (c) Microsoft Corporation. Full text in licenses/playwright-cli-Apache-2.0.txt
+  Changes:  Appended a line to SKILL.md that points to local.md. references/ is unchanged.
+
+The following skills are installed by reference through the `skills` CLI at a pinned commit.
+They are not redistributed in this package.
+
+unslop
+  Source:   https://github.com/cursor/plugins (harness/pstack/claude-code/skills/unslop)
+  License:  The repository has no license file, so it is not vendored here.
+
+dry-refactoring, jscpd
+  Source:   https://github.com/kucherenko/jscpd (skills/)
+  License:  MIT

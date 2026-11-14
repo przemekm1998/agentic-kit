@@ -1,0 +1,10 @@
+{
+    "path": ["app"],
+    "format": ["typescript", "tsx"],
+    "minLines": 6,
+    "minTokens": 50,
+    "ignore": ["**/*.test.ts", "**/*.test.tsx", "**/node_modules/**", "**/build/**", "**/.react-router/**"],
+    "reporters": ["console"],
+    "gitignore": true,
+    "absolute": false
+}

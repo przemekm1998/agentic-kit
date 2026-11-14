@@ -1,0 +1,35 @@
+import { defineConfig } from "oxlint";
+import sonarjs from "eslint-plugin-sonarjs";
+
+const recommended = [sonarjs.configs?.recommended ?? []].flat();
+const sonarRules = Object.fromEntries(
+    recommended.flatMap((config) => Object.keys(config.rules ?? {})).map((name) => [name, "warn"])
+);
+
+export default defineConfig({
+    plugins: {{json values.lint.plugins}},
+    jsPlugins: ["eslint-plugin-sonarjs"],
+    categories: {
+        correctness: "error",
+        suspicious: "warn",
+        perf: "warn",
+    },
+    rules: {
+        ...sonarRules,
+        "sonarjs/no-reference-error": "off",
+        // Noisy.
+        "sonarjs/file-header": "off",
+        "sonarjs/elseif-without-else": "off",
+        "import/no-unassigned-import": "off",
+        // Duplicates native oxlint rules.
+        "sonarjs/no-unused-vars": "off",
+        "sonarjs/unused-import": "off",
+        "sonarjs/no-unused-function-argument": "off",
+        // Pure style preferences.
+        "sonarjs/arrow-function-convention": "off",
+        "sonarjs/shorthand-property-grouping": "off",
+        "sonarjs/variable-name": "off",
+        "sonarjs/no-wildcard-import": "off",
+    },
+    ignorePatterns: {{json values.ignore}},
+});

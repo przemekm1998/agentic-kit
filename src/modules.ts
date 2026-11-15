@@ -128,7 +128,10 @@ const sonar: ModuleDef = {
         script("sonar", "sonar-scanner-npm"),
         devDependency("@sonar/scan", "^5.1.0"),
       ],
-      notes: ["sonar: export SONAR_TOKEN before starting Claude Code, and run SonarQube at the configured host URL."],
+      seeds: [{ kind: "line", path: ".gitignore", line: ".scannerwork/" }],
+      notes: [
+        "sonar: start a local server with `agentic-kit sonar-server up`, create a token in SonarQube (My Account > Security), and export SONAR_TOKEN before starting Claude Code. See the README, \"SonarQube server\".",
+      ],
     };
   },
 };

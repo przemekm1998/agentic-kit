@@ -40,10 +40,26 @@ After that, `agentic-kit init` works in any repo. The `pnpm install` step also b
 | core (always) | `.claude/agents/explorer.md`; skills `coding-standards` (an empty shell), `playwright-cli`, `show-me`, and `unslop` (by reference); the `CLAUDE.md` block; `schema`, `rules` and `operations` in `openspec/config.yaml`; the glossary template; `enabledPlugins` for `mattpocock-skills@claude-plugins-official`; `.gitignore` lines for `.claude/settings.local.json` and `.agentic.local.json`. |
 | `lint-format` | `oxlint.config.ts`, `.oxfmtrc.json`, scripts `lint`, `lint:fix`, `format`, `format:check`, devDependencies `oxlint`, `oxfmt`, `eslint-plugin-sonarjs`, and a PostToolUse hook that fixes and formats each edited file (needs `jq`). |
 | `jscpd` | `.jscpd.json`, script `dup`, devDependency `jscpd`, and the `dry-refactoring` and `jscpd` skills by reference from `kucherenko/jscpd`. |
-| `sonar` | `sonar-project.properties`, the read-only `sonarqube` MCP server in `.mcp.json`, allowlist entries `mcp__sonarqube__*` and `Bash(<pm> sonar)`, script `sonar`, devDependency `@sonar/scan`. Needs `SONAR_TOKEN`. |
+| `sonar` | `sonar-project.properties`, the read-only `sonarqube` MCP server in `.mcp.json`, allowlist entries `mcp__sonarqube__*` and `Bash(<pm> sonar)`, script `sonar`, devDependency `@sonar/scan`, `.gitignore` line `.scannerwork/`. Needs a server (see below) and `SONAR_TOKEN`. |
 | `webstorm-mcp` | WebStorm MCP guidance in `CLAUDE.md`, and WebStorm search tools in the explorer agent's tool list. |
 
 The CLI adds devDependencies but never runs the package manager. It tells you when to run `install`.
+
+## SonarQube server
+
+The `sonar` module configures a repo to talk to a server; it does not run one. This package bundles a SonarQube Community Build and Postgres in Docker, shared by every repo on your machine:
+
+```sh
+agentic-kit sonar-server up       # also: down, status, logs
+```
+
+One-time setup:
+
+1. Open http://localhost:9000 and log in as `admin` / `admin`. SonarQube asks for a new password.
+2. Create a token under My Account > Security (a user token with permission to analyze projects) and add `export SONAR_TOKEN=<token>` to your shell profile.
+3. In a repo with the module enabled, run `pnpm sonar`. The first analysis creates the project from `sonar.projectKey`. The scanner and the MCP server both read `SONAR_TOKEN`.
+
+Data lives in Docker volumes, so `down` keeps your projects. On Linux, SonarQube's Elasticsearch needs `sysctl -w vm.max_map_count=524288` on the host. Quality gates are managed in the SonarQube UI (Quality Gates); the agent only reads the result. `.scannerwork/` is added to `.gitignore`.
 
 ## Configuration
 

@@ -26,8 +26,9 @@ async function repoWithUserFiles(): Promise<string> {
 }
 
 /** The whole tree minus the config, whose `values` keep the module's settings after remove. */
+/** Seeded `.gitignore` lines are added once and never removed, so they are left out of the comparison. */
 function stateWithoutConfig(dir: string): Record<string, string> {
-  const { "agentic.config.json": _config, ...rest } = snapshotTree(dir);
+  const { "agentic.config.json": _config, ".gitignore": _ignore, ...rest } = snapshotTree(dir);
   return rest;
 }
 
@@ -162,5 +163,31 @@ describe("link", () => {
   it("rejects a path that is not an agentic-kit checkout", async () => {
     const { code } = await kit(tempRepo(), ["link", tempRepo()]);
     expect(code).toBe(1);
+  });
+});
+
+describe("sonar-server", () => {
+  it("runs docker compose against the bundled file", async () => {
+    const dir = tempRepo();
+    const runner = fakeRunner();
+    const { code } = await kit(dir, ["sonar-server", "up"], { runner });
+    expect(code).toBe(0);
+    const call = runner.calls.at(-1);
+    expect(call?.command).toBe("docker");
+    expect(call?.args.slice(0, 2)).toEqual(["compose", "-f"]);
+    expect(call?.args.slice(3)).toEqual(["up", "-d", "--wait"]);
+    expect(fs.existsSync(call?.args[2] ?? "")).toBe(true);
+  });
+
+  it("rejects an unknown action", async () => {
+    expect((await kit(tempRepo(), ["sonar-server", "nope"])).code).toBe(1);
+  });
+});
+
+describe("sonar module", () => {
+  it("ignores the scanner's output folder", async () => {
+    const dir = tempRepo();
+    await kit(dir, ["init", "--no-external", "-m", "sonar"]);
+    expect(read(dir, ".gitignore")).toContain(".scannerwork/");
   });
 });

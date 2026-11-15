@@ -21,6 +21,8 @@ Commands:
   add <module|item>        Enable a module, or hand an unmanaged item back to the library
   remove <module|item>     Disable a module, or mark a managed item (skill name, explorer, claude-md, path) unmanaged
   status                   Show drift, local edits and pending migrations
+  sonar-server <up|down|status|logs>
+                           Run a local SonarQube Community Build in Docker (shared by all repos)
   link <path>              Run this repo's commands from a local library checkout, so edits show live
   unlink                   Stop using the linked checkout
 
@@ -106,6 +108,8 @@ export async function main(argv: readonly string[], options: MainOptions = {}): 
       case "status":
         await commands.status(env, verbose);
         return 0;
+      case "sonar-server":
+        return commands.sonarServer(env, arg);
       case "link":
         if (!arg) throw new KitError("Usage: agentic-kit link <path-to-agentic-kit-checkout>");
         commands.link(env, arg);

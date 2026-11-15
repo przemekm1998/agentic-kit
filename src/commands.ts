@@ -372,3 +372,25 @@ function warnAboutSymlinkedSkills(env: Env, ws: Workspace, config: Config): void
   }
 }
 
+
+const SONAR_SERVER_ACTIONS: Record<string, readonly string[]> = {
+  up: ["up", "-d", "--wait"],
+  down: ["down"],
+  status: ["ps"],
+  logs: ["logs", "-f", "--tail", "100", "sonarqube"],
+};
+
+/** Runs the bundled SonarQube Community Build compose file. Not tied to any repo, so it needs no config. */
+export function sonarServer(env: Env, action: string | undefined): number {
+  const args = action ? SONAR_SERVER_ACTIONS[action] : undefined;
+  if (!args) throw new KitError("Usage: agentic-kit sonar-server <up|down|status|logs>");
+  const compose = path.join(LIB_ROOT, "server", "sonarqube", "compose.yaml");
+  const code = env.runner.passthrough("docker", ["compose", "-f", compose, ...args], env.cwd);
+  if (code === 0 && action === "up") {
+    env.log.info(
+      "SonarQube is up at http://localhost:9000 (first start can take a minute). Log in as admin/admin and change the password,\n" +
+        "then create a token under My Account > Security and `export SONAR_TOKEN=<token>`."
+    );
+  }
+  return code;
+}

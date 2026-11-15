@@ -11,6 +11,7 @@
     "dist",
     "src",
     "templates",
+    "server",
     "licenses",
     "CHANGELOG.md",
     "NOTICE"

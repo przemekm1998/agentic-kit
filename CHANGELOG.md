@@ -7,7 +7,7 @@ Versions are git tags (`vX.Y.Z`). Install a specific one with `npx github:przeme
 First release.
 
 - Commands: `init`, `adopt`, `upgrade [--to <tag>]`, `add`, `remove`, `status`, `link`, `unlink`.
-- Core: `explorer` agent, `coding-standards` shell, `playwright-cli` and `show-me` skills, `unslop` by reference,
+- Core: `explorer` agent, `coding-standards` shell, `playwright-cli`, `show-me` and `unslop` skills,
   the `CLAUDE.md` block, OpenSpec rules in `openspec/config.yaml`, the glossary template, and the
   `mattpocock-skills@claude-plugins-official` plugin in `.claude/settings.json`.
 - Modules: `lint-format`, `jscpd`, `sonar`, `webstorm-mcp`.

@@ -31,6 +31,7 @@ describe("init", () => {
       ".claude/skills/playwright-cli/references/tracing.md",
       ".claude/skills/playwright-cli/references/video-recording.md",
       ".claude/skills/show-me/SKILL.md",
+      ".claude/skills/unslop/SKILL.md",
       ".gitignore",
       "agentic.config.json",
       "openspec/GLOSSARY.md",
@@ -42,7 +43,7 @@ describe("init", () => {
     for (const [file, hash] of Object.entries(lock.files)) expect(hash, file).toBe(sha(read(dir, file)));
     expect(lock.jsonKeys[".claude/settings.json"]).toHaveProperty(["/enabledPlugins/mattpocock-skills@claude-plugins-official"]);
     expect(lock.files).not.toHaveProperty(["openspec/GLOSSARY.md"]);
-    expect(lock.external.unslop).toContain("cursor/plugins/tree/");
+    expect(lock.files).toHaveProperty([".claude/skills/unslop/SKILL.md"]);
 
     expect(readJson(dir, "agentic.config.json")).toMatchObject({ version: "0.1.0", modules: [] });
     expect(readJson(dir, ".claude/settings.json")).toEqual({
@@ -52,7 +53,6 @@ describe("init", () => {
 
     const commands = runner.calls.map((c) => [c.command, ...c.args].join(" "));
     expect(commands).toContain("openspec init --tools claude --no-animation .");
-    expect(commands.some((c) => c.startsWith("npx -y skills add https://github.com/cursor/plugins/tree/"))).toBe(true);
   });
 
   it("installs the jscpd skills by reference, pinned to a commit", async () => {

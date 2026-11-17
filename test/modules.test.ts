@@ -135,7 +135,6 @@ describe("status", () => {
     expect(snapshotTree(dir)).toEqual(before);
     expect(log.text()).toMatch(/explorer\.md \(edited locally/);
     expect(log.text()).toMatch(/0\.1\.0: /);
-    expect(log.text()).toMatch(/\+ skill unslop/);
   });
 });
 

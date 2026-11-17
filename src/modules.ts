@@ -70,14 +70,6 @@ const core: ModuleDef = {
         { kind: "line", path: ".gitignore", line: ".claude/settings.local.json" },
         { kind: "line", path: ".gitignore", line: ".agentic.local.json" },
       ],
-      external: [
-        {
-          // cursor/plugins has no license, so unslop is installed by reference rather than redistributed.
-          id: "unslop",
-          source: `https://github.com/cursor/plugins/tree/${ctx.values.skillRefs["cursor/plugins"]}/harness/pstack/claude-code/skills/unslop`,
-          skills: [],
-        },
-      ],
       notes: [
         `The ${PLUGIN_ID} plugin must be installed once per machine. If it is not, run:`,
         `  claude plugin marketplace add anthropics/claude-plugins-official   (only if \`claude plugin marketplace list\` lacks it)`,

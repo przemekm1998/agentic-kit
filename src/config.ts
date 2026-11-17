@@ -43,7 +43,6 @@ export const DEFAULT_VALUES: Values = {
   sonar: { projectKey: "", hostUrl: "http://localhost:9000", exclusions: ["**/node_modules/**", "build/**"] },
   skillRefs: {
     "kucherenko/jscpd": "b79927a32fbfa38f9580c224d679c8ef855c1d5f",
-    "cursor/plugins": "3dbd22ff12742fb28c9700b9760baa29ed41dc13",
   },
 };
 

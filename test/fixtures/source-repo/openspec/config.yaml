@@ -15,7 +15,8 @@ rules:
   specs:
     - Use only terms defined in GLOSSARY.md. Surface a missing term to the user instead of coining one.
   tasks:
-    - Write tasks as tracer-bullet tickets. Each ticket is a vertical slice through every layer and is demoable on its own. Give each ticket a heading, "What to build", "Blocked by", and checkbox tasks.
+    - Write tasks as tracer-bullet tickets. Each ticket is a vertical slice through every layer and is demoable on its own. Give each ticket a heading, "What to build", "Blocked by", checkbox tasks, and a final "Acceptance criteria" section listing the observable behavior that must occur for the ticket to be complete.
+    - Avoid specific file paths and code snippets in tickets, because they go stale fast.
     - Split a feature that spans frontend and backend into two tickets. Ticket one ships the backend endpoint returning mock data in its final response shape, plus the frontend consuming it. Ticket two replaces the mock with the real logic behind the same shape and leaves the frontend untouched.
     - End every ticket with a Playwright check of the behavior that ticket ships, using the playwright-cli skill. Put unit and route tests in the task that adds the code. No ticket or final group exists only for e2e or integration checks.
 

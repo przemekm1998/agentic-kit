@@ -19,6 +19,7 @@ describe("init", () => {
       ".claude/agents/explorer.md",
       ".claude/settings.json",
       ".claude/skills/coding-standards/SKILL.md",
+      ".claude/skills/implement-task/SKILL.md",
       ".claude/skills/playwright-cli/SKILL.md",
       ".claude/skills/playwright-cli/references/element-attributes.md",
       ".claude/skills/playwright-cli/references/playwright-tests.md",

@@ -1,0 +1,45 @@
+---
+name: implement-task
+description: End-to-end coding workflow: understand, implement, validate, commit. Use before any feature, bug fix, refactor, or edit to code, tests, routes, schema or UI.
+---
+
+# Implement task
+
+Run the steps in order. Each ends on a done condition; move on only when it holds.
+
+## 1. Understand
+
+Read the task, including its plan, and the specs and designs it references. Delegate codebase exploration to the `explorer` subagent. Note the patterns in nearby code: service structure, test patterns, route conventions. Done when you can name the relevant files, patterns and conventions.
+
+## 2. Implement
+
+Invoke the `coding-standards` skill, then the `mattpocock-skills:tdd` skill. Work through the task's plan one step at a time: failing test, code, green. Invoke the `playwright-cli` skill to open pages, interact with the running app, take snapshots or screenshots, and write or debug Playwright tests. Done when every step of the plan is implemented.
+{{#if webstorm-mcp}}
+
+Requires WebStorm open on this project. The `mcp__webstorm__*` tools are deferred: load their schemas with `ToolSearch` (`select:mcp__webstorm__<name>`) before the first call.
+
+- After editing a file, run `get_file_problems` on it instead of a full `tsc` run. Use `lint_files` for a set of files.
+- On each edited file, run `optimize_imports`, then `reformat_file`.
+- Rename with `rename_refactoring`, not find-and-replace. Find definitions with `search_symbol` and `get_symbol_info`, and callers with `analyze_calls`, not grep.
+{{/if}}
+
+## 3. Validate
+
+Run the feedback loops in this order and fix what each reports:
+
+1. Tests: `{{derived.run}} test`.
+{{#if lint-format}}
+2. Linting and formatting: `{{derived.run}} lint:fix`, then `{{derived.run}} format`.
+{{/if}}
+{{#if jscpd}}
+3. DRY: once all the code for the task is written, invoke the `dry-refactoring` skill. It takes longer, so it runs after the quick loops are green.
+{{/if}}
+{{#if sonar}}
+4. SonarQube: run `{{derived.run}} sonar` once, after the code is final{{#if jscpd}} and deduplicated{{/if}}, because the scan takes time. Use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with `coding-standards`.
+{{/if}}
+
+Done when tests{{#if lint-format}} and linting{{/if}} pass with zero errors{{#if sonar}} and the quality gate passes for the files you touched{{/if}}. Fix and rerun until they do.
+
+## 4. Commit
+
+Commit using the conventional commits convention (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`). Write a concise message on what was built and why. Done when the working tree is clean.

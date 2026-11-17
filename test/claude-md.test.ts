@@ -20,9 +20,10 @@ describe("CLAUDE.md block", () => {
     });
   }
 
-  it("mentions pnpm sonar in the DRY section only when sonar is on", () => {
-    expect(unitContent(["jscpd"], ".claude/CLAUDE.md")).toContain("task is written.\n");
-    expect(unitContent(["jscpd", "sonar"], ".claude/CLAUDE.md")).toContain("task is written, before running pnpm sonar.");
+  it("keeps coding guidance out of CLAUDE.md", () => {
+    const block = unitContent(["jscpd", "sonar", "webstorm-mcp"], ".claude/CLAUDE.md");
+    expect(block).toContain("`implement-task`");
+    expect(block).not.toContain("pnpm sonar");
   });
 });
 
@@ -30,5 +31,22 @@ describe("explorer agent", () => {
   it("lists WebStorm search tools only with webstorm-mcp", () => {
     expect(unitContent([], ".claude/agents/explorer.md")).toMatch(/^tools: Read, Grep, Glob$/m);
     expect(unitContent(["webstorm-mcp"], ".claude/agents/explorer.md")).toMatch(/^tools: Read, Grep, Glob, mcp__webstorm__search_text/m);
+  });
+});
+
+describe("implement-task skill", () => {
+  const skill = (modules: string[]) => unitContent(modules, ".claude/skills/implement-task/SKILL.md");
+
+  it("adds module sections only when the module is on", () => {
+    expect(skill([])).not.toMatch(/SonarQube|dry-refactoring|WebStorm MCP/);
+    expect(skill(["jscpd"])).toContain("dry-refactoring");
+    expect(skill(["webstorm-mcp"])).toContain("get_file_problems");
+    expect(skill(["sonar"])).toContain("`pnpm sonar`");
+    expect(skill(["lint-format"])).toContain("pnpm lint:fix");
+    expect(skill([])).not.toContain("lint:fix");
+  });
+
+  it("runs SonarQube after DRY", () => {
+    expect(skill(["jscpd", "sonar"])).toContain("final and deduplicated");
   });
 });

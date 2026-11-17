@@ -37,7 +37,7 @@ After that, `agentic-kit init` works in any repo. The `pnpm install` step also b
 
 | Module | Adds |
 | --- | --- |
-| core (always) | `.claude/agents/explorer.md`; skills `coding-standards` (an empty shell), `playwright-cli`, `show-me`, and `unslop`; the `CLAUDE.md` block; `schema`, `rules` and `operations` in `openspec/config.yaml`; the glossary template; `enabledPlugins` for `mattpocock-skills@claude-plugins-official`; `.gitignore` lines for `.claude/settings.local.json` and `.agentic.local.json`. |
+| core (always) | `.claude/agents/explorer.md`; skills `coding-standards` (an empty shell), `implement-task` (the coding workflow: understand, implement, validate, commit, with the lint, DRY, SonarQube and WebStorm steps of enabled modules), `playwright-cli`, `show-me`, and `unslop`; the `CLAUDE.md` block; `schema`, `rules` and `operations` in `openspec/config.yaml`; the glossary template; `enabledPlugins` for `mattpocock-skills@claude-plugins-official`; `.gitignore` lines for `.claude/settings.local.json` and `.agentic.local.json`. |
 | `lint-format` | `oxlint.config.ts`, `.oxfmtrc.json`, scripts `lint`, `lint:fix`, `format`, `format:check`, devDependencies `oxlint`, `oxfmt`, `eslint-plugin-sonarjs`, and a PostToolUse hook that fixes and formats each edited file (needs `jq`). |
 | `jscpd` | `.jscpd.json`, script `dup`, devDependency `jscpd`, and the `dry-refactoring` and `jscpd` skills by reference from `kucherenko/jscpd`. |
 | `sonar` | `sonar-project.properties`, the read-only `sonarqube` MCP server in `.mcp.json`, allowlist entries `mcp__sonarqube__*` and `Bash(<pm> sonar)`, script `sonar`, devDependency `@sonar/scan`, `.gitignore` line `.scannerwork/`. Needs a server (see below) and `SONAR_TOKEN`. |

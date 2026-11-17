@@ -9,17 +9,9 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
@@ -36,37 +28,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written, before running pnpm sonar.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
 
@@ -79,29 +47,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written, before running pnpm sonar.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
 "
 `;
 
@@ -114,33 +66,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
 
@@ -153,25 +85,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written.
 "
 `;
 
@@ -184,37 +104,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written, before running pnpm sonar.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
 
@@ -227,29 +123,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written, before running pnpm sonar.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
 "
 `;
 
@@ -262,33 +142,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
 
@@ -301,25 +161,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## DRY refactoring
-
-Invoke the \`dry-refactoring\` skill once all the code for the task is written.
 "
 `;
 
@@ -332,33 +180,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
 
@@ -371,25 +199,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
 "
 `;
 
@@ -402,29 +218,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
 
@@ -437,17 +237,9 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
@@ -464,33 +256,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
 
@@ -503,25 +275,13 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## SonarQube
-
-Run pnpm sonar once, after all the code for the task is written, not after each edit, because the scan takes time. Then use the SonarQube MCP tools to check open issues and the quality gate for the files you touched. Fix findings in line with coding-standards before finishing.
 "
 `;
 
@@ -534,28 +294,12 @@ At the start of each session invoke the \`unslop\` skill for concise communicati
 
 Delegate file exploration, greps and codebase searches to the \`explorer\` subagent. Search directly only when you already know the exact file and line you need.
 
-## Playwright CLI
+## Coding
 
-Invoke the \`playwright-cli\` skill for browser automation: opening pages, interacting with the running app, taking snapshots or screenshots, and writing or debugging Playwright tests.
-
-## Coding standards
-
-Invoke the \`coding-standards\` skill before writing or editing code, tests, routes, schema or UI.
-
-## TDD
-
-Invoke the \`mattpocock-skills:tdd\` skill before making code changes (features and bug fixes).
+Invoke the \`implement-task\` skill before changing code, tests, routes, schema or UI. It covers the understand, implement, validate and commit workflow.
 
 ## Glossary
 
 \`openspec/GLOSSARY.md\` is the source of truth for domain terms. Use them verbatim. Update it with the \`mattpocock-skills:domain-modeling\` skill.
-
-## WebStorm MCP
-
-Requires WebStorm open on this project. The \`mcp__webstorm__*\` tools are deferred: load their schemas with \`ToolSearch\` (\`select:mcp__webstorm__<name>\`) before the first call.
-
-- After editing a file, run \`get_file_problems\` on it instead of a full \`tsc\` run. Use \`lint_files\` for a set of files. Done when every edited file reports no errors.
-- On each edited file, run \`optimize_imports\`, then \`reformat_file\`.
-- Rename with \`rename_refactoring\`, not find-and-replace. Find definitions with \`search_symbol\` and \`get_symbol_info\`, and callers with \`analyze_calls\`, not grep.
 "
 `;
